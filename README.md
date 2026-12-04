@@ -1,653 +1,619 @@
 
-# ACE – AI-Powered Study App
+# LinkSentry – Intelligent URL Threat Detection System
 
-ACE is an AI-powered study platform designed to make learning more interactive, organized, and accessible. It helps students transform their study materials into structured learning resources through AI-powered content extraction, quizzes, flashcards, cheatsheets, and formula sheets.
+<p align="center">
+  <strong>Identify Suspicious URLs. Stay Aware. Browse Safer.</strong>
+</p>
 
-The platform combines a web-based student dashboard, a Python FastAPI backend, Supabase PostgreSQL database, and Google Gemini AI integration into one unified learning environment.
-
----
-
-## Problem Statement
-
-Students often spend considerable time organizing study materials, preparing revision notes, creating practice questions, and managing different learning resources.
-
-Traditional study methods can make revision time-consuming and inefficient.
-
-ACE addresses this problem by providing a centralized platform that uses AI to transform study materials into structured and interactive learning resources.
-
-## Objectives
-
-- Simplify the process of organizing study materials.
-- Generate structured study notes using AI.
-- Create interactive quizzes for self-assessment.
-- Generate flashcards for effective revision.
-- Organize important concepts, definitions, and formulas.
-- Provide a centralized dashboard for accessing study resources.
-- Store and retrieve user study materials through an online database.
-- Provide secure user authentication and session management.
+<p align="center">
+  An interactive URL threat detection application that uses a pretrained URL classification model to identify potentially phishing and legitimate URLs.
+</p>
 
 ---
 
-## Features
+## 1. Project Description
 
-### 1. Student Dashboard
-- Centralized workspace for accessing study tools.
-- Organized navigation between different application modules.
-- Access to saved study materials.
+LinkSentry is a URL threat detection application designed to help users identify potentially suspicious and phishing-related URLs.
 
-### 2. AI-Powered Study Notes
-- Extract important concepts from student notes.
-- Generate structured explanations and definitions.
-- Identify formulas and key takeaways.
-- Organize extracted content for revision.
+Phishing attacks use deceptive links to imitate legitimate websites and trick users into revealing sensitive information, including passwords, banking details, and personal credentials.
 
-### 3. AI Quiz Generation
-- Generate quizzes from provided study materials.
-- Support configurable question counts.
-- Support different difficulty levels.
-- Evaluate submitted quiz answers.
+LinkSentry provides an interactive interface where users can enter a URL and receive a classification result.
 
-### 4. Interactive Flashcards
-- Generate flashcards from study materials.
-- Organize questions and answers.
-- Support revision through interactive learning.
+The application processes the submitted URL using a pretrained URLBERT-based classification model and displays whether the URL is predicted to be phishing or legitimate.
 
-### 5. Cheatsheet Generation
-- Generate structured cheatsheets.
-- Organize key concepts, definitions, formulas, and examples.
-- Provide quick revision points.
+The project combines a custom web interface with Python-based application processing and machine learning inference.
 
-### 6. Formula Sheets
-- Generate categorized formula sheets.
-- Display formulas, variable meanings, and examples.
-- Organize mathematical and subject-related references.
+**Live Application:**
 
-### 7. Authentication
-- User registration and login through Supabase Auth.
-- User session management.
-- Protected application access.
-- User profile synchronization.
+https://linksentry-ml-hudhpa6ppkjdz8wkjge6vb.streamlit.app/
 
-### 8. Study Library
-- Save generated study sets and learning materials.
-- Retrieve previously saved resources.
-- Update and delete saved materials.
+**GitHub Repository:**
+
+https://github.com/mehaelangomani/LinkSentry-ML
 
 ---
 
-## Technology Stack
+## 2. Problem Statement
+
+Phishing attacks are a growing cybersecurity concern. Attackers frequently create deceptive URLs that resemble legitimate websites to mislead users.
+
+Many users find it difficult to identify suspicious links before clicking them.
+
+Traditional URL checking methods may depend on predefined rules or previously reported malicious websites, which can limit their ability to recognize unfamiliar URLs.
+
+LinkSentry addresses this problem by providing a simple URL classification interface that analyzes submitted URL text and displays a predicted security category.
+
+---
+
+## 3. Project Objectives
+
+- Develop an interactive URL threat detection application.
+- Provide a simple interface for submitting URLs.
+- Identify potentially phishing and legitimate URLs.
+- Integrate a pretrained URL classification model.
+- Display classification results and confidence scores.
+- Improve awareness of suspicious URL patterns.
+- Provide an accessible application for basic URL analysis.
+- Demonstrate the application of machine learning in cybersecurity.
+
+---
+
+## 4. Project Features
+
+### 4.1 URL Scanning
+
+- Accepts URLs entered by users.
+- Provides an interactive URL input interface.
+- Validates URL input before processing.
+- Supports HTTP and HTTPS URL formats.
+
+### 4.2 URL Classification
+
+- Processes submitted URLs using the configured classification model.
+- Predicts whether a URL is phishing or legitimate.
+- Displays the predicted classification.
+
+### 4.3 Confidence Score Display
+
+- Displays the model's confidence score for its predicted class.
+- Provides separate phishing and legitimate class scores.
+- Presents classification results through the interface.
+
+### 4.4 Interactive User Interface
+
+- Custom-designed application interface.
+- Clear navigation and scanning workflow.
+- Structured result presentation.
+- Input validation and error messages.
+
+### 4.5 Model Processing
+
+- Uses a pretrained URL classification model.
+- Tokenizes URL text before inference.
+- Processes model predictions using PyTorch.
+- Converts model outputs into classification scores.
+
+---
+
+## 5. Technology Stack
 
 | Component | Technology |
 |---|---|
 | Frontend | HTML5, CSS3, JavaScript |
-| Backend | Python, FastAPI |
-| Database | Supabase PostgreSQL |
-| Authentication | Supabase Auth |
-| AI Integration | Google Gemini API |
-| API Architecture | REST API |
-| API Documentation | FastAPI Swagger UI |
-| Deployment - Frontend | Vercel |
-| Deployment - Backend | Render |
+| Application Framework | Streamlit |
+| Programming Language | Python |
+| Machine Learning Framework | PyTorch |
+| NLP Library | Hugging Face Transformers |
+| Model Repository | Hugging Face |
+| Model Format | Safetensors |
 | Version Control | Git and GitHub |
+| Deployment | Streamlit Community Cloud |
 
 ---
 
-## Frontend Architecture and Technologies
+## 6. Frontend Architecture and Technologies
 
-The frontend is developed using standard web technologies without a frontend application framework.
+LinkSentry uses a custom-designed frontend integrated into a Streamlit application.
 
-**Technologies:**
-- HTML5 – Page structure and application components.
-- CSS3 – Styling, layouts, and responsive interface design.
-- JavaScript – Application logic, interactions, and API communication.
-- Supabase JavaScript Client v2 – Authentication and database operations.
+### HTML5
+- Defines the structure of the user interface.
+- Organizes scanning elements and result sections.
 
-**Main frontend files:**
+### CSS3
+- Controls application styling and layout.
+- Provides visual presentation and responsive styling.
 
-- `index.html` – Main landing page.
-- `dashboard.html` – Student dashboard.
-- `dashboard.css` – Dashboard styling.
-- `dashboard.js` – Dashboard interactions and functionality.
-- `login.html` – User login page.
-- `login.css` – Login page styling.
-- `signup.html` – User registration page.
-- `auth.js` – Authentication and session management.
-- `ace-db.js` – Supabase database operations.
-- `ace-quiz.js` – Quiz functionality.
-- `ace-flashcards.js` – Flashcard functionality.
-- `ace-formula-sheets.js` – Formula sheet functionality.
-- `supabase-client.js` – Supabase client initialization.
+### JavaScript
+- Handles frontend interactions.
+- Captures submitted URL information.
+- Sends scan requests to the Streamlit application through the custom component.
 
----
+### Streamlit Custom Component
 
-## Backend Architecture and Technologies
+The frontend is embedded within the Streamlit application using a custom component.
 
-ACE uses Python FastAPI to provide backend services and handle communication between the frontend and AI services.
+The component allows communication between the browser-based interface and the Python application.
 
-**Technologies:**
-- Python – Backend programming language.
-- FastAPI – REST API framework.
-- Pydantic – Request validation and response models.
-- PyJWT – JWT token handling.
-- Cryptography – Secure quiz grading token handling.
-- Google GenAI SDK – Gemini API integration.
-- Python-dotenv – Environment variable management.
+### Frontend Responsibilities
 
-### Backend Responsibilities
-
-- Receive and validate frontend requests.
-- Verify Supabase access tokens.
-- Process student-provided study materials.
-- Communicate with Google Gemini.
-- Generate quizzes, flashcards, cheatsheets, and formula sheets.
-- Return structured JSON responses.
-- Grade quiz submissions.
-
-### Backend Entry Point
-
-`backend/main.py`
-
-The FastAPI application handles API routing, authentication dependencies, request validation, and AI service integration.
+1. Display the URL scanning interface.
+2. Accept user-submitted URLs.
+3. Send scan requests to the application.
+4. Receive classification results.
+5. Display the predicted category and confidence score.
 
 ---
 
-## Supabase Database Integration
+## 7. Backend Architecture and Technologies
 
-ACE uses Supabase as its online database and authentication platform.
+LinkSentry does not use a separate FastAPI or Flask backend.
 
-Supabase provides:
-- PostgreSQL database.
-- User authentication.
-- Persistent storage of study materials.
-- User-specific data retrieval.
-- Database operations through the Supabase JavaScript client.
-- Authentication-based access to protected resources.
+The Python application runs through Streamlit and handles the application's processing workflow.
 
-### Database Tables
+### Main Application File: app.py
 
-The application references the following tables:
+Responsibilities:
 
-| Table | Purpose |
+- Initializes the Streamlit application.
+- Configures the application page.
+- Embeds the custom frontend component.
+- Receives URL scanning requests.
+- Calls the URL prediction function.
+- Maintains scan results using Streamlit session state.
+- Updates the interface with classification results.
+
+### Model Processing File: model.py
+
+Responsibilities:
+
+- Loads the pretrained model and tokenizer.
+- Validates the model classification labels.
+- Processes submitted URL strings.
+- Performs model inference using PyTorch.
+- Calculates classification scores.
+- Returns prediction results.
+
+### Application Workflow
+
+1. The user enters a URL.
+2. The frontend sends a scan request.
+3. The Streamlit application receives the request.
+4. The Python prediction function processes the URL.
+5. The tokenizer converts the URL into model inputs.
+6. The classification model generates prediction scores.
+7. The application identifies the predicted category.
+8. The result is returned to the frontend.
+
+**Architecture Note:** The current application uses Streamlit for application processing. A separate REST API server has not been implemented.
+
+---
+
+## 8. Database Integration
+
+### Current Implementation
+
+LinkSentry does not currently integrate an online database.
+
+The application processes submitted URLs and displays classification results without maintaining persistent user accounts or scan-history records.
+
+| Database Requirement | Implementation Status |
 |---|---|
-| `profiles` | Stores user profile information. |
-| `study_sets` | Stores study sets, source notes, subjects, and extracted content. |
-| `generated_materials` | Stores generated quizzes, flashcards, cheatsheets, and formula sheets. |
-| `quiz_attempts` | Stores quiz attempt information and results. |
-| `subscriptions` | Stores user subscription information. |
+| Supabase PostgreSQL | Not implemented |
+| Database connection | Not implemented |
+| Persistent scan history | Not implemented |
+| User records | Not implemented |
+| Database CRUD operations | Not implemented |
+| Row Level Security | Not applicable |
 
-### Study Sets Table
+### Possible Future Enhancements
 
-Important fields:
+- Integrate Supabase PostgreSQL.
+- Store previous URL scan results.
+- Maintain user-specific scanning history.
+- Generate downloadable scan reports.
+- Introduce persistent scan analytics.
 
-- `id`
-- `user_id`
-- `title`
-- `subject`
-- `source_text`
-- `difficulty`
-- `extracted_content`
-- `created_at`
-- `updated_at`
-
-### Generated Materials Table
-
-Important fields:
-
-- `id`
-- `user_id`
-- `study_set_id`
-- `title`
-- `material_type`
-- `content`
-- `created_at`
-- `updated_at`
-
-Generated material types include:
-
-- `quiz`
-- `flashcard`
-- `cheatsheet`
-- `formula_sheet`
-
-The application uses authenticated Supabase client operations to insert, retrieve, update, and delete user-specific records.
-
-Database access must be protected through appropriate Supabase Row Level Security (RLS) policies.
+These are proposed improvements, not existing features.
 
 ---
 
-## Authentication and Authorization
+## 9. Authentication and Authorization
 
-ACE uses Supabase Authentication for user registration, login, and session management.
+The current LinkSentry implementation does not include a user registration or login system.
 
-### Authentication Workflow
+Users can access the URL scanning interface without creating an account.
 
-1. A user registers using the signup page.
-2. Supabase Auth processes the registration.
-3. The user signs in using their credentials.
-4. Supabase provides an authenticated user session.
-5. The application maintains the session.
-6. Protected backend APIs receive the user's access token.
-7. FastAPI verifies the token before processing protected requests.
+The application does not currently implement:
 
-### Security Measures
+- User registration.
+- User login.
+- Password management.
+- User session authentication.
+- Role-based authorization.
+- Protected user accounts.
 
-- Supabase-managed authentication.
-- Bearer token authentication for protected API endpoints.
-- User-specific database queries.
-- Server-side validation of authentication tokens.
-- Environment-based configuration for sensitive credentials.
+These features may be considered for future development.
 
 ---
 
-## API Endpoints and Documentation
+## 10. API Endpoints and Documentation
 
-The backend exposes REST API endpoints through FastAPI.
+LinkSentry currently operates through a Streamlit custom component.
 
-**Base URL:**
+It does not expose a separately implemented REST API.
 
-`https://ace-study-app.onrender.com`
+### Application Communication
 
-### Available API Endpoints
+The frontend communicates with the Python application through the Streamlit component interface.
 
-| HTTP Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Returns API service information and available routes. |
-| GET | `/health` | Checks backend health. |
-| POST | `/api/extract` | Extracts concepts from study notes. |
-| POST | `/api/generate-quiz` | Generates AI-powered quizzes. |
-| POST | `/api/generate-flashcards` | Generates interactive flashcards. |
-| POST | `/api/generate-cheatsheet` | Generates structured cheatsheets. |
-| POST | `/api/generate-formula-sheet` | Generates formula sheets. |
-| POST | `/api/quiz/grade` | Grades quiz submissions. |
-| POST | `/api/quiz/check-answer` | Checks individual quiz answers. |
+The component sends scan requests containing:
 
-### API Authentication
+- Action type.
+- Submitted URL.
+- Request identifier.
 
-All `/api/` endpoints require a valid Supabase user access token in the Authorization header.
+The Python application processes the request and passes the prediction result back to the component.
 
-Example:
+### Main Python Functions
 
-```http
-Authorization: Bearer YOUR_SUPABASE_ACCESS_TOKEN
-```
+| Function | Responsibility |
+|---|---|
+| `main()` | Runs the Streamlit application workflow. |
+| `link_sentry_component()` | Embeds the custom frontend. |
+| `predict_url(url)` | Processes and classifies submitted URLs. |
+| `load_model_and_tokenizer()` | Loads and caches the pretrained model and tokenizer. |
+| `get_model_info()` | Returns model configuration information. |
 
-### Example API Request
-
-Generate a quiz:
-
-```http
-POST /api/generate-quiz
-Content-Type: application/json
-Authorization: Bearer YOUR_ACCESS_TOKEN
-```
-
-Request body:
-
-```json
-{
-  "title": "Python Programming",
-  "notes": "Python is a high-level programming language. It supports object-oriented programming, functions, loops, and data structures.",
-  "question_count": 10,
-  "difficulty": "mixed",
-  "question_types": []
-}
-```
-
-### API Documentation
-
-Interactive API documentation is available through FastAPI Swagger UI:
-
-https://ace-study-app.onrender.com/docs
+**API Documentation:** Not applicable because a separate REST API has not been implemented.
 
 ---
 
-## AI Integration Details
+## 11. AI / Machine Learning Integration
 
-ACE integrates Google's Gemini API to generate structured learning resources from student-provided study materials.
+LinkSentry uses a pretrained transformer-based URL classification model.
 
-### AI Model
+This is machine learning inference, not a generative AI chatbot or an external AI API integration.
+
+### 11.1 Model Information
 
 | Property | Details |
 |---|---|
-| AI Provider | Google |
-| AI Service | Gemini API |
-| SDK | Google GenAI Python SDK |
-| Configured default model | `gemini-2.0-flash` |
-| Integration Type | Online AI API |
-| Backend Integration | Python FastAPI |
+| Model Name | URLBERT-Tiny-v6 |
+| Model Provider | Hugging Face |
+| Model Repository | CrabInHoney/urlbert-tiny-v6 |
+| Classification Head | ealvaradob_phishing_dataset |
+| Model Revision | 020744435b3be870dabb2bba0b41237bea69b84b |
+| Framework | PyTorch |
+| Library | Hugging Face Transformers |
+| Inference | Local Python execution |
 
-The model is configurable using the `GEMINI_MODEL` environment variable. The production model configuration should be verified against the deployed backend environment.
+**Model Repository:**
 
-### AI Integration Architecture
+https://huggingface.co/CrabInHoney/urlbert-tiny-v6
 
-1. The student provides study notes through the frontend.
-2. The frontend sends the request to the FastAPI backend.
-3. FastAPI validates the request and verifies the user's access token.
-4. The backend forwards the study material to the Gemini API.
-5. Gemini processes the content and generates structured results.
-6. The backend validates and formats the response.
-7. The generated content is returned to the frontend.
-8. Saved study materials can be stored in Supabase PostgreSQL.
+### 11.2 Model Integration Architecture
 
-### AI-Powered Functionalities
+1. The user submits a URL.
+2. The Python application receives the URL.
+3. The tokenizer converts the URL into numerical input tensors.
+4. The pretrained transformer model processes the input.
+5. The classification head produces output logits.
+6. Softmax calculates the class scores.
+7. The predicted class is selected.
+8. The application returns the classification result.
 
-- Study concept extraction.
-- Definition generation.
-- Formula extraction.
-- Quiz generation.
-- Flashcard generation.
-- Cheatsheet generation.
-- Formula sheet generation.
+### 11.3 Classification Categories
 
-### Official AI Documentation
+| Class | Meaning |
+|---|---|
+| 0 | Legitimate |
+| 1 | Phishing |
 
-Google Gemini API Documentation:
+The application verifies the configured model label mapping before performing predictions.
 
-https://ai.google.dev/gemini-api/docs
+### 11.4 Example Input
 
-Google AI Studio:
+```text
+https://www.google.com
+```
 
-https://aistudio.google.com/
+### 11.5 Example Output Structure
 
-### AI Configuration
+```json
+{
+  "label": "legitimate",
+  "confidence": 97.88,
+  "probabilities": {
+    "phishing": 2.12,
+    "legitimate": 97.88
+  },
+  "error": null
+}
+```
 
-The backend uses the following environment variables:
+The values above illustrate the output format; actual predictions depend on the model.
 
-- `GEMINI_API_KEY` – Google Gemini API key.
-- `GEMINI_MODEL` – Configured Gemini model.
+### 11.6 AI / ML Documentation
 
-API keys must remain on the backend and must never be exposed in frontend code or committed to GitHub.
+- Hugging Face Model: https://huggingface.co/CrabInHoney/urlbert-tiny-v6
+- Transformers Documentation: https://huggingface.co/docs/transformers
+- PyTorch Documentation: https://pytorch.org/docs/stable/
 
 ---
 
-## Project Folder Structure
+## 12. Project Folder Structure
 
 ```text
-ace-study-app/
+LinkSentry-ML/
 │
-├── assets/
+├── frontend_extracted/
 │
-├── backend/
-│   ├── main.py
-│   ├── auth.py
-│   ├── config.py
-│   ├── gemini_service.py
-│   ├── quiz_service.py
-│   ├── flashcard_service.py
-│   ├── formula_sheet_service.py
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── README.md
+├── link_sentry_component/
+│   └── link_sentry_component/
 │
-├── frames/
+├── model_evaluation/
 │
-├── sql/
-│   ├── generated-materials-material-type-constraint.sql
-│   ├── quiz-attempts-rls.sql
-│   └── quiz-attempts-reference.sql
+├── app.py
 │
-├── tests/
+├── model.py
 │
-├── index.html
-├── dashboard.html
-├── dashboard.css
-├── dashboard.js
-├── login.html
-├── login.css
-├── signup.html
-├── auth.js
-├── ace-db.js
-├── ace-quiz.js
-├── ace-flashcards.js
-├── ace-formula-sheets.js
-├── supabase-client.js
-├── supabase-config.example.js
-├── pricing.html
-├── payment.html
-├── cinematic.css
-├── cinematic.js
+├── test_model.py
+│
+├── requirements.txt
+│
+├── linksentry-frontend-pink-coral.zip
+│
 ├── .gitignore
+│
 └── README.md
 ```
 
+### Important Files
+
+**app.py**
+
+Main Streamlit application responsible for integrating the frontend and handling scanning requests.
+
+**model.py**
+
+Contains the pretrained model loading, URL processing, and prediction functionality.
+
+**test_model.py**
+
+Contains the model testing code.
+
+**requirements.txt**
+
+Contains the Python dependencies required to run the application.
+
+**frontend_extracted/**
+
+Contains the extracted frontend resources.
+
+**link_sentry_component/**
+
+Contains the Streamlit custom component used to embed the frontend.
+
+**model_evaluation/**
+
+Contains model evaluation resources.
+
 ---
 
-## Installation and Setup Instructions
+## 13. Installation and Setup Instructions
 
 ### Prerequisites
 
 - Python 3.10 or later.
-- Visual Studio Code.
 - Git.
-- A Supabase account.
-- A Google AI Studio API key.
-- A modern web browser.
+- Visual Studio Code or another code editor.
+- Internet connection for downloading the pretrained model.
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/mehaelangomani/ace-study-app.git
-```
-
-Navigate into the project directory:
+### Step 1: Clone the Repository
 
 ```bash
-cd ace-study-app
+git clone https://github.com/mehaelangomani/LinkSentry-ML.git
 ```
 
-### 2. Configure the Supabase Frontend
-
-Create a local configuration file by copying:
-
-`supabase-config.example.js`
-
-Rename the copy to:
-
-`supabase-config.js`
-
-Configure the following values:
-
-```javascript
-window.ACE_SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-window.ACE_SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
-window.ACE_API_BASE_URL = "https://ace-study-app.onrender.com";
-```
-
-Use your Supabase project URL and publishable (anon) key.
-
-Do not expose the Supabase service role key in frontend code.
-
-### 3. Set Up the Backend
-
-Navigate to the backend directory:
+### Step 2: Navigate to the Project
 
 ```bash
-cd backend
+cd LinkSentry-ML
 ```
 
-Create a virtual environment:
+### Step 3: Create a Virtual Environment
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
-Activate it on Windows:
+### Step 4: Activate the Virtual Environment
+
+Windows:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+venv\Scripts\activate
 ```
 
-Install dependencies:
+Linux / macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### Step 5: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Backend Environment Variables
-
-Copy `.env.example` to `.env` inside the backend directory.
-
-Configure the required values:
-
-```env
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY
-GEMINI_MODEL=gemini-2.0-flash
-
-SUPABASE_URL=YOUR_SUPABASE_PROJECT_URL
-
-SUPABASE_JWT_SECRET=
-
-CORS_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
-
-QUIZ_GRADING_SECRET=YOUR_PRIVATE_GRADING_SECRET
-```
-
-`SUPABASE_JWT_SECRET` is optional for legacy HS256 token verification when the Supabase URL is configured for JWKS-based verification.
-
-Keep all secret values private.
-
-### 5. Start the Backend Server
-
-From the backend directory:
+### Step 6: Run the Application
 
 ```bash
-uvicorn main:app --reload --host 127.0.0.1 --port 8081
+streamlit run app.py
 ```
 
-The backend will be available at:
+### Step 7: Access the Application
 
-`http://127.0.0.1:8081`
+Open the following URL:
 
-Swagger documentation:
+```text
+http://localhost:8501
+```
 
-`http://127.0.0.1:8081/docs`
+The application will load in your browser.
 
-Health endpoint:
-
-`http://127.0.0.1:8081/health`
-
-### 6. Run the Frontend
-
-Open the project root directory in Visual Studio Code.
-
-Use the Live Server extension to serve the frontend.
-
-Open:
-
-`index.html`
-
-Make sure the frontend API base URL points to the running backend.
+The pretrained model files are downloaded from Hugging Face when required and cached for subsequent use.
 
 ---
 
-## Environment Variables Configuration
+## 14. Environment Variables Configuration
 
-| Variable | Purpose |
+The current implementation does not require external API keys or database credentials.
+
+| Configuration | Status |
 |---|---|
-| `GEMINI_API_KEY` | Google Gemini API authentication. |
-| `GEMINI_MODEL` | Gemini model selection. |
-| `SUPABASE_URL` | Supabase project URL. |
-| `SUPABASE_JWT_SECRET` | Optional legacy JWT verification secret. |
-| `CORS_ORIGINS` | Allowed frontend origins. |
-| `QUIZ_GRADING_SECRET` | Server-side quiz grading token secret. |
+| Google Gemini API Key | Not required |
+| OpenAI API Key | Not required |
+| Supabase URL | Not required |
+| Supabase API Key | Not required |
+| Database Password | Not required |
+| External AI API Credentials | Not required |
 
-Never commit `.env`, API keys, passwords, or service role credentials to GitHub.
-
----
-
-## Application Screenshots
-
-Add screenshots of the actual running application to a `screenshots/` directory.
-
-### 1. Landing Page
-
-![ACE Landing Page](screenshots/landing-page.png)
-
-### 2. Student Dashboard
-
-![ACE Student Dashboard](screenshots/dashboard.png)
-
-### 3. AI-Generated Study Notes
-
-![ACE Generated Study Notes](screenshots/generated-notes.png)
-
-### 4. Quiz Generation
-
-![ACE Quiz Generation](screenshots/quiz.png)
-
-### 5. Flashcards
-
-![ACE Flashcards](screenshots/flashcards.png)
-
-### 6. Formula Sheets
-
-![ACE Formula Sheets](screenshots/formula-sheets.png)
-
-Replace these image paths with the actual screenshot filenames you add to the repository.
+The application requires an internet connection to retrieve the pretrained model if it is not already cached.
 
 ---
 
-## Deployment Details
+## 15. Application Screenshots
 
-### Frontend
+Screenshots of the actual application can be added to a `screenshots/` directory.
 
-Platform: Vercel
+### 15.1 Landing Page
 
-Project URL:
+![LinkSentry Landing Page](screenshots/landing-page.png)
 
-https://ace-study-app-backend.vercel.app/
+### 15.2 URL Scanning Interface
 
-### Backend
+![URL Scanning Interface](screenshots/url-scanner.png)
 
-Platform: Render
+### 15.3 Phishing Detection Result
 
-Backend URL:
+![Phishing Detection Result](screenshots/phishing-result.png)
 
-https://ace-study-app.onrender.com
+### 15.4 Legitimate URL Result
 
-### API Documentation
+![Legitimate URL Result](screenshots/legitimate-result.png)
 
-https://ace-study-app.onrender.com/docs
-
-### Database
-
-Platform: Supabase PostgreSQL
-
-Authentication: Supabase Auth
-
-The frontend communicates with the backend through REST APIs and uses the Supabase client for authentication and database operations.
+Replace these paths with actual screenshot files added to the repository.
 
 ---
 
-## Future Enhancements
+## 16. Deployment Details
 
-- Improve mobile responsiveness across all application modules.
-- Introduce advanced student performance analytics.
-- Expand personalized AI-based learning recommendations.
-- Add more interactive assessment features.
-- Improve study progress tracking.
-- Introduce additional learning and revision tools.
-- Enhance accessibility and overall user experience.
+LinkSentry is deployed using Streamlit Community Cloud.
+
+**Live Application:**
+
+https://linksentry-ml-hudhpa6ppkjdz8wkjge6vb.streamlit.app/
+
+**GitHub Repository:**
+
+https://github.com/mehaelangomani/LinkSentry-ML
+
+### Deployment Workflow
+
+1. Project source code is maintained in GitHub.
+2. Streamlit Community Cloud connects to the GitHub repository.
+3. Dependencies are installed using requirements.txt.
+4. The application loads the required pretrained model.
+5. Streamlit launches the application.
+6. Users access the scanning interface through the deployed URL.
 
 ---
 
-## References and Documentation
+## 17. Security Considerations and Limitations
 
-- Google Gemini API: https://ai.google.dev/gemini-api/docs
-- FastAPI Documentation: https://fastapi.tiangolo.com/
-- Supabase Documentation: https://supabase.com/docs
-- Supabase JavaScript Client: https://supabase.com/docs/reference/javascript
-- PostgreSQL Documentation: https://www.postgresql.org/docs/
+LinkSentry analyzes URL text using a classification model.
+
+It does not perform a complete website security inspection.
+
+Current limitations include:
+
+- It does not visit the submitted website.
+- It does not inspect webpage HTML or JavaScript.
+- It does not verify SSL certificates.
+- It does not perform DNS analysis.
+- It does not retrieve live domain reputation data.
+- It may produce false-positive and false-negative predictions.
+- Model confidence does not guarantee that a website is safe.
+
+Users should treat the classification as an additional security indicator rather than definitive proof of website safety.
+
+---
+
+## 18. Future Enhancements
+
+Potential future improvements include:
+
+- Supabase PostgreSQL integration.
+- User registration and login.
+- Persistent URL scanning history.
+- User-specific dashboards.
+- Advanced URL feature analysis.
+- Domain reputation checking.
+- DNS and SSL certificate analysis.
+- External threat intelligence integration.
+- Downloadable scan reports.
+- Improved mobile responsiveness.
+- Expanded model evaluation.
+
+These are planned enhancements and are not currently implemented.
+
+---
+
+## 19. References and Documentation
+
+### Machine Learning
+
+- Hugging Face Model Repository: https://huggingface.co/CrabInHoney/urlbert-tiny-v6
+- Hugging Face Transformers: https://huggingface.co/docs/transformers
+- PyTorch Documentation: https://pytorch.org/docs/stable/
+
+### Application Development
+
 - Python Documentation: https://docs.python.org/3/
+- Streamlit Documentation: https://docs.streamlit.io/
+- Streamlit Components: https://docs.streamlit.io/develop/concepts/custom-components
+
+### Development and Deployment
+
+- GitHub: https://github.com/mehaelangomani/LinkSentry-ML
+- Streamlit Community Cloud: https://streamlit.io/cloud
 
 ---
 
-## Project Repository
+## 20. Project Information
 
-GitHub:
+**Project Name:** LinkSentry
 
-https://github.com/mehaelangomani/ace-study-app
+**Project Category:** Cybersecurity / URL Threat Detection
 
-ACE – AI-Powered Study App
+**Project Type:** Streamlit-Based Web Application
 
-Developed as a student capstone project to explore AI integration, web application development, backend architecture, and database management.
+**Primary Technologies:** Python, Streamlit, HTML, CSS, JavaScript, PyTorch, Hugging Face Transformers.
+
+**Developer:** Meha.E
+
+**GitHub Repository:**
+
+https://github.com/mehaelangomani/LinkSentry-ML
+
+**Live Application:**
+
+https://linksentry-ml-hudhpa6ppkjdz8wkjge6vb.streamlit.app/
+
+---
+
+<p align="center">
+  <strong>LinkSentry – Making the Digital World Safer, One URL at a Time.</strong>
+</p>
